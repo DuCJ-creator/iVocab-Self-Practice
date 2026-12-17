@@ -1049,31 +1049,13 @@ document.getElementById("print-btn").onclick = () => {
 /* ---------- go ---------- */
 /* ---------- iVocab picture-book integration (added 2026-12-17) ----------
    ?unit= deep link: opens the Story tab and scrolls to the unit card.
-   Each Story card gets a "讀繪本" link back to the picture book. */
+   (One-way link from the picture book; no back-link here.) */
 (function(){
   const q = new URLSearchParams(location.search).get("unit");
   const n = q ? parseInt(q, 10) : NaN;
   const targetIdx = (n >= 1 && n <= 50) ? n - 1 : -1;
-  function decorate(){
-    document.querySelectorAll('.card[data-tab="tab_story"]').forEach(function(card){
-      if (card.querySelector(".ivocab-reader-link")) return;
-      const idx = parseInt(card.dataset.idx, 10);
-      const a = document.createElement("a");
-      a.className = "ivocab-reader-link";
-      const unit = idx + 1;
-      a.href = "https://ducj-creator.github.io/iVocabReader-Illustration/L2/?unit=" + unit;
-      a.textContent = "📖 讀繪本（Unit " + unit + "）";
-      a.target = "_blank"; a.rel = "noopener";
-      a.style.cssText = "display:inline-block;margin-top:6px;font-weight:600;text-decoration:none";
-      const titles = card.querySelector(".titles");
-      if (titles) titles.appendChild(a);
-    });
-  }
-  const panels = document.getElementById("panels");
-  if (panels) new MutationObserver(decorate).observe(panels, {childList:true});
   if (targetIdx >= 0 && state.tab_story) activeTab = "tab_story";
   render();
-  decorate();
   if (targetIdx >= 0) {
     setTimeout(function(){
       const card = document.querySelector('.card[data-tab="tab_story"][data-idx="' + targetIdx + '"]');

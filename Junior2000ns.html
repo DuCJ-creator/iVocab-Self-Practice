@@ -1049,32 +1049,13 @@ document.getElementById("print-btn").onclick = () => {
 /* ---------- go ---------- */
 /* ---------- iVocab picture-book integration (added 2026-12-17) ----------
    ?unit= deep link: opens the Story tab and scrolls to the unit card.
-   Each Story card gets a "讀繪本" link back to the picture book. */
+   (One-way link from the picture book; no back-link here.) */
 (function(){
   const IDS = ["I-R1","I-R2","I-R3","I-R4","I-R5","II-R1","II-R2","II-R3","II-R4","II-R5","III-R1","III-R2","III-R3","III-R4","III-R5","IV-R1","IV-R2","IV-R3","IV-R4","IV-R5"];
   const q = (new URLSearchParams(location.search).get("unit") || "").toUpperCase();
   const targetIdx = IDS.indexOf(q);
-  function decorate(){
-    document.querySelectorAll('.card[data-tab="tab_story"]').forEach(function(card){
-      if (card.querySelector(".ivocab-reader-link")) return;
-      const idx = parseInt(card.dataset.idx, 10);
-      const a = document.createElement("a");
-      a.className = "ivocab-reader-link";
-      const id = IDS[idx];
-      if (!id) return;
-      a.href = "https://ducj-creator.github.io/iVocabReader-Illustration/Junior2000/?unit=" + id;
-      a.textContent = "📖 讀繪本（" + id + "）";
-      a.target = "_blank"; a.rel = "noopener";
-      a.style.cssText = "display:inline-block;margin-top:6px;font-weight:600;text-decoration:none";
-      const titles = card.querySelector(".titles");
-      if (titles) titles.appendChild(a);
-    });
-  }
-  const panels = document.getElementById("panels");
-  if (panels) new MutationObserver(decorate).observe(panels, {childList:true});
   if (targetIdx >= 0 && state.tab_story) activeTab = "tab_story";
   render();
-  decorate();
   if (targetIdx >= 0) {
     setTimeout(function(){
       const card = document.querySelector('.card[data-tab="tab_story"][data-idx="' + targetIdx + '"]');
