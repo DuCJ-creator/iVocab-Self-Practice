@@ -1342,7 +1342,7 @@ function endGame(finished){
   $("critters").innerHTML="";
   $("pickup").classList.remove("show");
   var ratio=G.correct/G.n;
-  var stars=finished?(ratio>=.9?3:ratio>=.7?2:ratio>=.5?1:0):0;
+  var stars=finished?Math.max(1,Math.min(3,G.hearts)):0;
   var isFinal=G.level===TOTAL_LEVELS;
   if(finished){
     IP().completed[G.level]=true;
