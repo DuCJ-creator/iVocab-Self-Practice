@@ -362,9 +362,26 @@ button{font-family:inherit;cursor:pointer}
  #bg,#charWrap,#mapChar{transition:none}
  #charWrap.walking #char,#charWrap.idle #char,#pickup.show,.node.current,#mapChar,#homeChar,.island-hotspot.current:before,.critter{animation:none}
 }
+
+/* 島嶼地圖 loading 提示 */
+#odysseyLoading{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 32%,#11616e,#07303a 78%);
+  transition:opacity .45s ease;font-family:"Noto Sans TC",system-ui,sans-serif}
+#odysseyLoading.hide{opacity:0;pointer-events:none}
+#odysseyLoading .ol-card{background:rgba(4,32,40,.72);border:1px solid rgba(255,255,255,.35);
+  border-radius:18px;padding:20px 28px;text-align:center;color:#fff;max-width:86vw;
+  box-shadow:0 14px 40px rgba(0,0,0,.45)}
+#odysseyLoading .ol-text{font-size:clamp(17px,4.6vw,22px);font-weight:900;letter-spacing:.03em;line-height:1.5}
+#odysseyLoading .ol-dots span{display:inline-block;animation:olDot 1.2s ease-in-out infinite}
+#odysseyLoading .ol-dots span:nth-child(2){animation-delay:.18s}
+#odysseyLoading .ol-dots span:nth-child(3){animation-delay:.36s}
+@keyframes olDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){#odysseyLoading .ol-dots span{animation:none;opacity:.8}
+  #odysseyLoading{transition:none}}
 </style>
 </head>
 <body>
+<div id="odysseyLoading" role="status" aria-live="polite"><div class="ol-card"><div class="ol-text">🏝️ 島嶼地圖 loading 中，請稍事等待<span class="ol-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></div></div></div><noscript><style>#odysseyLoading{display:none}</style></noscript><script>(function(){var el=document.getElementById("odysseyLoading");if(!el)return;var done=false;function hide(){if(done)return;done=true;el.classList.add("hide");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},550)}function ready(){requestAnimationFrame(function(){requestAnimationFrame(hide)})}window.addEventListener("load",ready);function domReady(){var img=document.querySelector("picture img");if(!img){ready();return}if(img.complete&&img.naturalWidth>0){ready();return}var t=setTimeout(ready,3500);function ok(){clearTimeout(t);ready()}img.addEventListener("load",ok);img.addEventListener("error",ok);if(img.decode)img.decode().then(ok).catch(function(){})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",domReady);else domReady();setTimeout(function(){if(done)return;var t=el.querySelector(".ol-text");if(t)t.textContent="🏝️ 島嶼地圖還在 loading 中…等太久的話，請重新整理頁面"},12000);})();</script>
 <div id="app">
   <header id="hud">
     <button class="icon-btn" id="backBtn" hidden>← 路線圖</button>
